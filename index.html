@@ -17,7 +17,7 @@
   :root {
     --ink: #1a1511;
     --ink-soft: #6f665c;
-    --cream: #f6f3ec;
+    --cream: #e8ddcc; /* light brown page background (tint of the bottom #16120e) */
     --line: rgba(26, 21, 17, 0.10);
     --primary: #f97316; /* Orange */
     --primary-dark: #ea580c;
@@ -84,6 +84,25 @@
     background-color: #000000;
     transform: translateY(-1px);
   }
+
+  /* Header action buttons — identical shape & color */
+  .nav-btn {
+    background-color: #16120e;
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background-color: #000000; transform: translateY(-1px); }
 
   /* Scroll reveal animation (triggers scrolling up & down) */
   .reveal {
@@ -242,12 +261,12 @@
       <div class="hidden md:flex items-center gap-3">
         <div id="authSection"></div>
 
-        <a href="cart.html" class="relative no-underline inline-flex items-center gap-2 bg-white border border-[rgba(26,21,17,0.12)] text-[#1a1511] px-4 py-2 rounded-full text-sm font-semibold hover:border-[#16120e] transition-colors" title="My Cart">
+        <a href="cart.html" class="relative no-underline nav-btn" title="My Cart">
           <i class="fa-solid fa-cart-shopping"></i> Cart
           <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
         </a>
 
-        <a href="add.html" class="btn-dark no-underline">
+        <a href="add.html" class="nav-btn no-underline">
           <i class="fa-solid fa-plus"></i> Post Ad
         </a>
       </div>
@@ -670,7 +689,7 @@
     const cartCount = document.getElementById('cartCount');
     
     if (user) {
-      authSection.innerHTML = `<a href="myaccount.html" class="text-sm font-semibold text-white hover:text-white/80 transition-colors">My Account</a>`;
+      authSection.innerHTML = `<a href="myaccount.html" class="nav-btn no-underline"><i class="fa-solid fa-user"></i> My Account</a>`;
       
       db.ref(`Mycart/${user.uid}`).on('value', (snapshot) => {
         const count = snapshot.numChildren();
@@ -683,7 +702,7 @@
       });
 
     } else {
-      authSection.innerHTML = `<button onclick="openSignIn()" class="text-sm font-semibold text-white hover:text-white/80 transition-colors">Login</button>`;
+      authSection.innerHTML = `<button onclick="openSignIn()" class="nav-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</button>`;
       cartCount.classList.add('hidden');
     }
   });
@@ -869,26 +888,52 @@
     return new Date(ts).toLocaleDateString();
   }
 
-  // ===== SCROLL REVEAL ANIMATION (works scrolling up & down) =====
-  const revealObserver = ('IntersectionObserver' in window)
-    ? new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-          } else {
-            entry.target.classList.remove('in-view');
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' })
-    : null;
+  // ===== SCROLL REVEAL ANIMATION (replays every time, scrolling up & down) =====
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  let revealTicking = false;
 
-  function initReveal() {
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (revealObserver) {
-        revealObserver.observe(el);
-      } else {
+  function updateReveal() {
+    revealTicking = false;
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const fromBottom = vh - rect.top;  // depth from the viewport bottom edge
+      const fromTop = rect.bottom;       // depth from the viewport top edge
+      if (fromTop <= 70 || fromBottom <= 70) {
+        // Out of view (with a small buffer) -> reset so it can play again on re-scroll
+        el.classList.remove('in-view');
+      } else if (fromTop >= 130 && fromBottom >= 130) {
+        // Clearly inside the viewport -> play the animation
         el.classList.add('in-view');
       }
+    });
+  }
+
+  function requestRevealUpdate() {
+    if (!revealTicking) {
+      revealTicking = true;
+      requestAnimationFrame(updateReveal);
+    }
+  }
+
+  function initReveal() {
+    if (!revealEls.length) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      revealEls.forEach(el => el.classList.add('in-view'));
+      return;
+    }
+    window.addEventListener('scroll', requestRevealUpdate, { passive: true });
+    window.addEventListener('resize', requestRevealUpdate, { passive: true });
+    updateReveal();
+    // Safety net: anything sitting inside the viewport on load must be shown
+    requestAnimationFrame(() => {
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (!el.classList.contains('in-view') && r.bottom > 70 && r.top < window.innerHeight) {
+          el.classList.add('in-view');
+        }
+      });
     });
   }
 
