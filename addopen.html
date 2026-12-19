@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f97316">
 <title>View Vehicle Ad - Car Mart</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,44 +16,62 @@
 
 <style>
   :root {
+    --ink: #1a1511;
+    --ink-soft: #6f665c;
+    --cream: #e8ddcc; /* light brown page background (same as homepage) */
+    --line: rgba(26, 21, 17, 0.10);
     --primary: #f97316;
     --primary-dark: #ea580c;
     --white: #ffffff;
-    --dark-bg: #0f172a;
+    --dark: #16120e;
   }
-  
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  
+
   html { scroll-behavior: smooth; }
-  
+
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #f8fafc;
-    color: var(--dark-bg);
+    background-color: var(--cream);
+    color: var(--ink);
     margin: 0;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 
-  .glass-card {
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.15);
-    color: var(--white);
+  /* iOS-style frosted glass header (same as homepage) */
+  .ios-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(249, 115, 22, 0.82);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(194, 65, 12, 0.35);
   }
 
-  .nav-glass {
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
-    border-top: 0;
+  /* Header action buttons — identical shape & color as homepage */
+  .nav-btn {
+    background-color: #16120e;
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
   }
+  .nav-btn:visited { color: #ffffff; }
+  .nav-btn:hover { background-color: #000000; color: #ffffff; transform: translateY(-1px); }
+  .nav-btn:active { background-color: #000000; color: #ffffff; transform: translateY(0); }
 
-  .btn-primary, .btn-outline {
+  .btn-primary, .btn-outline, .btn-dark {
     padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: 12px;
+    font-weight: 700;
     transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
@@ -67,73 +85,91 @@
   .btn-primary {
     background-color: var(--primary);
     color: var(--white);
-    box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   }
   .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
   .btn-primary:active { transform: translateY(0); }
-  
+
   .btn-outline {
     background-color: transparent;
-    color: var(--white);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--ink);
+    border: 1px solid rgba(26, 21, 17, 0.18);
   }
-  .btn-outline:hover { background-color: rgba(255, 255, 255, 0.1); border-color: var(--primary); }
+  .btn-outline:hover { background-color: rgba(26, 21, 17, 0.06); border-color: rgba(26, 21, 17, 0.32); }
+
+  .btn-dark {
+    background-color: var(--dark);
+    color: var(--white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+  .btn-dark:hover { background-color: #000000; transform: translateY(-1px); }
+
+  /* White card with hairline border (same as homepage cards) */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(26, 21, 17, 0.04);
+  }
 
   .burger { width: 28px; height: 20px; position: relative; cursor: pointer; background: transparent; border: none; padding: 0; }
-  .burger span { display: block; position: absolute; height: 3px; width: 100%; background: var(--white); border-radius: 2px; transition: all 0.3s ease; }
+  .burger span { display: block; position: absolute; height: 2.5px; width: 100%; background: #ffffff; border-radius: 2px; transition: all 0.3s ease; }
   .burger span:nth-child(1) { top: 0; }
   .burger span:nth-child(2) { top: 8px; }
   .burger span:nth-child(3) { top: 16px; }
-  .burger.open span:nth-child(1) { top: 8px; transform: rotate(45deg); background: var(--primary); }
+  .burger.open span:nth-child(1) { top: 8px; transform: rotate(45deg); background: #ffffff; }
   .burger.open span:nth-child(2) { opacity: 0; }
-  .burger.open span:nth-child(3) { top: 8px; transform: rotate(-45deg); background: var(--primary); }
+  .burger.open span:nth-child(3) { top: 8px; transform: rotate(-45deg); background: #ffffff; }
 
+  /* Mobile menu: one solid color, no transparency (same as homepage) */
   .side-panel {
     position: fixed; top: 0; right: 0; height: 100vh; width: 320px; max-width: 85vw;
-    background: var(--white); box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    background: #16120e; box-shadow: -12px 0 32px rgba(0, 0, 0, 0.25);
     transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 100; padding: 24px; overflow-y: auto; padding-top: max(24px, env(safe-area-inset-top));
+    z-index: 100; padding: 24px; overflow-y: auto; color: #ffffff;
+    padding-top: max(24px, env(safe-area-inset-top));
   }
   .side-panel.open { transform: translateX(0); }
   .panel-overlay {
-    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.4);
+    position: fixed; inset: 0; background: rgba(26, 21, 17, 0.45);
     opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 99;
   }
   .panel-overlay.open { opacity: 1; pointer-events: all; }
 
   .main-media {
-    width: 100%; aspect-ratio: 16/9; background: var(--dark-bg); border-radius: 12px;
+    width: 100%; aspect-ratio: 16/9; background: var(--dark); border-radius: 16px;
     overflow: hidden; display: flex; align-items: center; justify-content: center;
     position: relative;
+    box-shadow: 0 8px 24px -12px rgba(26, 21, 17, 0.35);
   }
   .main-media img, .main-media video {
     width: 100%; height: 100%; object-fit: cover;
   }
   .thumbnail {
-    width: 100%; aspect-ratio: 1/1; background: #e2e8f0; border-radius: 8px;
+    width: 100%; aspect-ratio: 1/1; background: #e9dfcd; border-radius: 8px;
     overflow: hidden; cursor: pointer; border: 2px solid transparent;
     transition: all 0.2s;
   }
   .thumbnail.active { border-color: var(--primary); }
   .thumbnail:hover { border-color: var(--primary-dark); }
   .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
-  .thumbnail.video-thumb { background: var(--dark-bg); display: flex; align-items: center; justify-content: center; color: white; flex-direction: column; gap: 4px; }
-  
+  .thumbnail.video-thumb { background: var(--dark); display: flex; align-items: center; justify-content: center; color: white; flex-direction: column; gap: 4px; }
+
   .spec-item {
     display: flex; flex-direction: column; gap: 4px;
-    padding: 14px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.2s;
+    padding: 14px; background: #f7f2e7; border-radius: 12px;
+    border: 1px solid rgba(26, 21, 17, 0.07);
+    transition: transform 0.2s, background 0.2s;
   }
-  .spec-item:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); }
+  .spec-item:hover { transform: translateY(-2px); background: #fdf9f0; }
   .spec-icon { color: var(--primary); font-size: 18px; margin-bottom: 4px; }
 
   .skeleton {
-    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background: linear-gradient(90deg, #e0d2ba 25%, #efe6d3 50%, #e0d2ba 75%);
     background-size: 200% 100%; animation: shimmer 1.5s infinite;
   }
-  .glass-card .skeleton {
-    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 75%);
+  .card .skeleton {
+    background: linear-gradient(90deg, rgba(26,21,17,0.05) 25%, rgba(26,21,17,0.10) 50%, rgba(26,21,17,0.05) 75%);
     background-size: 200% 100%; animation: shimmer 1.5s infinite;
   }
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -141,10 +177,10 @@
   .toast {
     position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: var(--dark-bg); color: var(--white);
-    padding: 12px 24px; border-radius: 8px; z-index: 300;
-    font-weight: 500; transition: transform 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background: #16120e; color: var(--white);
+    padding: 12px 22px; border-radius: 12px; z-index: 300;
+    font-weight: 600; font-size: 14px; transition: transform 0.3s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     width: max-content; max-width: 90vw;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
@@ -159,23 +195,23 @@
 <body class="antialiased">
 
 <!-- NAVBAR -->
-<nav class="glass-card sticky top-0 z-50 nav-glass">
+<nav class="ios-nav">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-4">
-      
-      <a href="index.html" class="flex items-center gap-2 flex-shrink-0" aria-label="Go to homepage">
-        <div class="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center">
-          <i class="fa-solid fa-car text-white" aria-hidden="true"></i>
+
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0 no-underline" aria-label="Go to homepage">
+        <div class="w-9 h-9 bg-white rounded-[10px] flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-car text-orange-500" aria-hidden="true"></i>
         </div>
-        <span class="text-xl font-extrabold tracking-tight text-white">Car Mart</span>
+        <span class="text-lg font-extrabold tracking-tight text-white">Car Mart</span>
       </a>
 
       <div class="hidden md:flex items-center gap-3 ml-auto">
-        <a href="cart.html" class="btn-primary relative no-underline" title="My Cart" aria-label="My Cart" style="padding: 8px 14px; font-size: 0.85rem;">
+        <a href="cart.html" class="relative no-underline nav-btn" title="My Cart" aria-label="My Cart">
           <i class="fa-solid fa-cart-shopping"></i> Cart
-          <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-orange-600 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+          <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
         </a>
-        <a href="add.html" class="btn-primary text-sm no-underline" style="width: auto; padding: 8px 14px; font-size: 0.85rem;">
+        <a href="add.html" class="nav-btn no-underline">
           <i class="fa-solid fa-plus" aria-hidden="true"></i> Post Ad
         </a>
       </div>
@@ -187,23 +223,23 @@
   </div>
 </nav>
 
-<!-- Mobile Side Panel -->
+<!-- Mobile Side Panel — solid one color -->
 <div class="panel-overlay" id="panelOverlay" onclick="closeBurger()" aria-hidden="true"></div>
 <aside class="side-panel" id="sidePanel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="flex justify-between items-center mb-8">
-    <h3 id="menuTitle" class="text-lg font-bold">Menu</h3>
-    <button onclick="closeBurger()" class="w-8 h-8 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-full" aria-label="Close menu">
+    <h3 id="menuTitle" class="text-lg font-bold text-white">Menu</h3>
+    <button onclick="closeBurger()" class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-white hover:bg-white/10 rounded-full transition-colors" aria-label="Close menu">
       <i class="fa-solid fa-xmark" aria-hidden="true"></i>
     </button>
   </div>
   <div class="flex flex-col gap-1">
-    <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-orange-50 text-slate-700 hover:text-orange-500 font-medium transition-colors">
+    <a href="index.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-home w-5" aria-hidden="true"></i> Home
     </a>
-    <a href="cart.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-orange-50 text-slate-700 hover:text-orange-500 font-medium transition-colors">
+    <a href="cart.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-cart-shopping w-5" aria-hidden="true"></i> My Cart
     </a>
-    <a href="add.html" class="flex items-center gap-3 p-3 rounded-lg bg-orange-500 text-white font-medium">
+    <a href="add.html" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-xl bg-orange-500 text-white font-semibold mt-2">
       <i class="fa-solid fa-plus w-5" aria-hidden="true"></i> Post Ad
     </a>
   </div>
@@ -211,11 +247,11 @@
 
 <!-- MAIN CONTENT -->
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  
+
   <!-- Loading Skeleton -->
   <div id="loadingState" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <div class="space-y-4">
-      <div class="skeleton h-[250px] md:h-[400px] rounded-xl"></div>
+      <div class="skeleton h-[250px] md:h-[400px] rounded-2xl"></div>
       <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
         <div class="skeleton aspect-square rounded-lg"></div>
         <div class="skeleton aspect-square rounded-lg"></div>
@@ -226,27 +262,27 @@
         <div class="skeleton aspect-square rounded-lg"></div>
       </div>
     </div>
-    <div class="glass-card p-6 md:p-8 rounded-xl space-y-6">
+    <div class="card p-6 md:p-8 space-y-6">
       <div class="skeleton h-8 w-3/4 rounded"></div>
       <div class="skeleton h-6 w-1/4 rounded"></div>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div class="skeleton h-16 rounded-lg"></div><div class="skeleton h-16 rounded-lg"></div>
-        <div class="skeleton h-16 rounded-lg"></div><div class="skeleton h-16 rounded-lg"></div>
-        <div class="skeleton h-16 rounded-lg"></div><div class="skeleton h-16 rounded-lg"></div>
+        <div class="skeleton h-16 rounded-xl"></div><div class="skeleton h-16 rounded-xl"></div>
+        <div class="skeleton h-16 rounded-xl"></div><div class="skeleton h-16 rounded-xl"></div>
+        <div class="skeleton h-16 rounded-xl"></div><div class="skeleton h-16 rounded-xl"></div>
       </div>
-      <div class="skeleton h-24 rounded-lg"></div>
+      <div class="skeleton h-24 rounded-xl"></div>
     </div>
   </div>
 
   <!-- Actual Content -->
   <div id="adContent" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
-    
+
     <!-- Left Column: Media Gallery -->
     <section class="space-y-4" aria-label="Vehicle Media Gallery">
       <div class="main-media" id="mainMedia">
           <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Vehicle primary view">
       </div>
-      
+
       <div class="grid grid-cols-4 sm:grid-cols-7 gap-2" id="thumbnailGrid">
         <button class="thumbnail active" onclick="changeMedia('img', 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', this)" aria-label="View image 1">
           <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Thumbnail 1" loading="lazy">
@@ -274,17 +310,17 @@
     </section>
 
     <!-- Right Column: Ad Details -->
-    <section class="glass-card p-6 md:p-8 rounded-xl self-start" aria-label="Vehicle Details">
+    <section class="card p-6 md:p-8 self-start" aria-label="Vehicle Details">
       <div class="flex justify-between items-start mb-4 gap-4 flex-wrap">
         <div class="flex-1 min-w-0">
-          <h1 id="adTitle" class="text-2xl md:text-3xl font-extrabold text-white mb-2 break-words">Vehicle Title</h1>
-          <p id="adLocation" class="text-slate-400 text-sm flex items-center gap-2">
+          <h1 id="adTitle" class="text-2xl md:text-3xl font-extrabold text-[#1a1511] mb-2 break-words">Vehicle Title</h1>
+          <p id="adLocation" class="text-[#6f665c] text-sm flex items-center gap-2">
             <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Colombo, Sri Lanka
           </p>
         </div>
         <div class="text-right pl-4">
-          <p id="adPrice" class="text-2xl md:text-3xl font-extrabold text-orange-500 whitespace-nowrap">Rs 0</p>
-          <p id="adTime" class="text-slate-500 text-xs mt-1">Recently added</p>
+          <p id="adPrice" class="text-2xl md:text-3xl font-extrabold text-orange-600 whitespace-nowrap">Rs 0</p>
+          <p id="adTime" class="text-[#8a7f6f] text-xs mt-1">Recently added</p>
         </div>
       </div>
 
@@ -292,40 +328,40 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6 md:my-8">
         <div class="spec-item">
           <i class="fa-solid fa-calendar-days spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Year</span>
-          <span id="adYear" class="font-bold text-white">2014</span>
+          <span class="text-xs text-[#8a7f6f]">Year</span>
+          <span id="adYear" class="font-bold text-[#1a1511]">2014</span>
         </div>
         <div class="spec-item">
           <i class="fa-solid fa-gauge-high spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Mileage</span>
-          <span id="adMileage" class="font-bold text-white">100,000 km</span>
+          <span class="text-xs text-[#8a7f6f]">Mileage</span>
+          <span id="adMileage" class="font-bold text-[#1a1511]">100,000 km</span>
         </div>
         <div class="spec-item">
           <i class="fa-solid fa-gas-pump spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Fuel</span>
-          <span id="adFuel" class="font-bold text-white">Hybrid</span>
+          <span class="text-xs text-[#8a7f6f]">Fuel</span>
+          <span id="adFuel" class="font-bold text-[#1a1511]">Hybrid</span>
         </div>
         <div class="spec-item">
-          <i class="fa-solid fa-engine spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Engine</span>
-          <span id="adCc" class="font-bold text-white">1500 cc</span>
+          <i class="fa-solid fa-gears spec-icon" aria-hidden="true"></i>
+          <span class="text-xs text-[#8a7f6f]">Engine</span>
+          <span id="adCc" class="font-bold text-[#1a1511]">1500 cc</span>
         </div>
         <div class="spec-item">
           <i class="fa-solid fa-car-side spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Condition</span>
-          <span id="adCondition" class="font-bold text-white">Used</span>
+          <span class="text-xs text-[#8a7f6f]">Condition</span>
+          <span id="adCondition" class="font-bold text-[#1a1511]">Used</span>
         </div>
         <div class="spec-item">
           <i class="fa-solid fa-tag spec-icon" aria-hidden="true"></i>
-          <span class="text-xs text-slate-400">Type</span>
-          <span id="adType" class="font-bold text-white">Cars</span>
+          <span class="text-xs text-[#8a7f6f]">Type</span>
+          <span id="adType" class="font-bold text-[#1a1511]">Cars</span>
         </div>
       </div>
 
       <!-- Description -->
       <div class="mb-8">
-        <h3 class="text-lg font-bold text-white mb-3 border-b border-slate-700 pb-2">Description</h3>
-        <p id="adDescription" class="text-slate-300 text-sm leading-relaxed whitespace-pre-line break-words">
+        <h3 class="text-lg font-bold text-[#1a1511] mb-3 border-b border-[rgba(26,21,17,0.10)] pb-2">Description</h3>
+        <p id="adDescription" class="text-[#5c5347] text-sm leading-relaxed whitespace-pre-line break-words">
           Loading description...
         </p>
       </div>
@@ -338,16 +374,16 @@
         <button id="whatsappBtn" class="btn-outline" aria-label="Contact on WhatsApp">
           <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> WhatsApp
         </button>
-        <button id="cartBtn" class="btn-outline" aria-label="Add to Cart">
+        <button id="cartBtn" class="btn-dark" aria-label="Add to Cart">
           <i class="fa-solid fa-cart-plus text-lg" aria-hidden="true"></i> Add to Cart
         </button>
       </div>
-      
-      <div class="mt-6 pt-6 border-t border-slate-700 flex items-center gap-4">
-        <div id="sellerInitial" class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-500 text-xl font-bold flex-shrink-0">U</div>
+
+      <div class="mt-6 pt-6 border-t border-[rgba(26,21,17,0.10)] flex items-center gap-4">
+        <div id="sellerInitial" class="w-12 h-12 rounded-full bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-orange-600 text-xl font-bold flex-shrink-0">U</div>
         <div>
-          <p id="sellerName" class="font-bold text-white">User Name</p>
-          <p id="sellerPhone" class="text-xs text-slate-400">No phone provided</p>
+          <p id="sellerName" class="font-bold text-[#1a1511]">User Name</p>
+          <p id="sellerPhone" class="text-xs text-[#6f665c]">No phone provided</p>
         </div>
       </div>
 
