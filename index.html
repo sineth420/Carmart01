@@ -15,6 +15,10 @@
 
 <style>
   :root {
+    --ink: #1a1511;
+    --ink-soft: #6f665c;
+    --cream: #f6f3ec;
+    --line: rgba(26, 21, 17, 0.10);
     --primary: #f97316; /* Orange */
     --primary-dark: #ea580c;
     --white: #ffffff;
@@ -22,75 +26,109 @@
   * { box-sizing: border-box; }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #334155; 
-    background-image: 
-      radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.1), transparent 40%),
-      radial-gradient(circle at 100% 100%, rgba(234, 88, 12, 0.1), transparent 40%);
-    color: #f8fafc; 
+    background-color: var(--cream);
+    color: var(--ink);
     margin: 0;
   }
 
-  .glass-card {
-    background: rgba(15, 23, 42, 0.75); 
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    color: #ffffff;
+  /* iOS-style frosted glass header */
+  .ios-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(249, 115, 22, 0.82);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(194, 65, 12, 0.35);
+  }
+
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--primary-dark);
   }
 
   .btn-primary {
     background-color: var(--primary);
     color: var(--white);
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
     transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.2);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     cursor: pointer;
     border: none;
   }
   .btn-primary:hover {
     background-color: var(--primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 6px 12px -2px rgba(249, 115, 22, 0.3);
+  }
+
+  .btn-dark {
+    background-color: #16120e;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    border: none;
+  }
+  .btn-dark:hover {
+    background-color: #000000;
+    transform: translateY(-1px);
+  }
+
+  /* Scroll reveal animation (triggers scrolling up & down) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
 
   .burger { width: 28px; height: 20px; position: relative; cursor: pointer; background: transparent; border: none; }
-  .burger span { display: block; position: absolute; height: 3px; width: 100%; background: var(--white); border-radius: 2px; transition: all 0.3s ease; }
+  .burger span { display: block; position: absolute; height: 2.5px; width: 100%; background: #ffffff; border-radius: 2px; transition: all 0.3s ease; }
   .burger span:nth-child(1) { top: 0; }
   .burger span:nth-child(2) { top: 8px; }
   .burger span:nth-child(3) { top: 16px; }
-  .burger.open span:nth-child(1) { top: 8px; transform: rotate(45deg); background: var(--primary); }
+  .burger.open span:nth-child(1) { top: 8px; transform: rotate(45deg); background: #ffffff; }
   .burger.open span:nth-child(2) { opacity: 0; }
-  .burger.open span:nth-child(3) { top: 8px; transform: rotate(-45deg); background: var(--primary); }
+  .burger.open span:nth-child(3) { top: 8px; transform: rotate(-45deg); background: #ffffff; }
 
+  /* Mobile menu: one solid color, no transparency */
   .side-panel {
     position: fixed; top: 0; right: 0; height: 100vh;
     width: 320px; max-width: 85vw;
-    background: #1e293b; 
-    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    background: #16120e;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.25);
     transform: translateX(100%);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 100;
     padding: 24px;
     overflow-y: auto;
-    color: white;
+    color: #ffffff;
   }
   .side-panel.open { transform: translateX(0); }
   .panel-overlay {
     position: fixed; inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(26, 21, 17, 0.45);
     opacity: 0; pointer-events: none;
     transition: opacity 0.3s; z-index: 99;
   }
   .panel-overlay.open { opacity: 1; pointer-events: all; }
 
   .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+    position: fixed; inset: 0; background: rgba(26, 21, 17, 0.5);
     backdrop-filter: blur(4px); z-index: 200;
     display: flex; align-items: center; justify-content: center;
     padding: 16px; opacity: 0; pointer-events: none;
@@ -98,60 +136,60 @@
   }
   .modal-overlay.open { opacity: 1; pointer-events: all; }
   .modal {
-    border-radius: 16px; padding: 32px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px;
     width: 100%; max-width: 440px; transform: scale(0.95);
     transition: transform 0.3s; max-height: 90vh; overflow-y: auto;
   }
   .modal-overlay.open .modal { transform: scale(1); }
 
   .input {
-    width: 100%; padding: 12px 16px; border: 1px solid #475569;
-    border-radius: 8px; font-size: 15px; font-family: inherit;
-    transition: all 0.2s; background: #0f172a; color: var(--white);
+    width: 100%; padding: 12px 16px; border: 1px solid var(--line);
+    border-radius: 12px; font-size: 15px; font-family: inherit;
+    transition: all 0.2s; background: #ffffff; color: var(--ink);
     -webkit-appearance: none; appearance: none;
   }
-  .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
-  
+  .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15); }
+
   .input-glass {
-    width: 100%; padding: 12px 16px; 
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px; font-size: 15px; font-family: inherit;
-    transition: all 0.2s; 
-    background: rgba(255, 255, 255, 0.08); 
-    color: #ffffff;
+    width: 100%; padding: 12px 16px; border: 1px solid var(--line);
+    border-radius: 12px; font-size: 15px; font-family: inherit;
+    transition: all 0.2s; background: #ffffff; color: var(--ink);
     -webkit-appearance: none; appearance: none;
   }
-  .input-glass::placeholder { color: #94a3b8; }
-  .input-glass:focus { 
-    outline: none; border-color: var(--primary); 
-    background: rgba(255, 255, 255, 0.12); 
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2); 
+  .input-glass::placeholder { color: #a39a8e; }
+  .input-glass:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
   }
-  
-  select.input-glass, #navLocation, #navLocation option {
-    background-color: #0f172a; 
-    color: #ffffff;
+
+  select.input-glass, #navLocation { color: var(--ink); }
+  select.input-glass option, #navLocation option {
+    background-color: #ffffff;
+    color: var(--ink);
   }
 
   .select-wrapper { position: relative; }
   .select-wrapper::after {
     content: '\f078'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
     position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-    pointer-events: none; color: #94a3b8; font-size: 12px;
+    pointer-events: none; color: #a39a8e; font-size: 12px;
   }
 
   .vehicle-card {
-    background: var(--white); border-radius: 12px; overflow: hidden;
-    border: 1px solid #f1f5f9; transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    background: var(--white); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 1px 2px rgba(26, 21, 17, 0.04);
   }
   .vehicle-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
-    border-color: rgba(249, 115, 22, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -16px rgba(26, 21, 17, 0.22);
+    border-color: rgba(249, 115, 22, 0.4);
   }
   .vehicle-card img { transition: transform 0.4s ease; }
-  .vehicle-card:hover img { transform: scale(1.05); }
+  .vehicle-card:hover img { transform: scale(1.04); }
 
   .video-badge {
     background: rgba(249, 115, 22, 0.95); color: white;
@@ -161,7 +199,7 @@
   }
 
   .skeleton {
-    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background: linear-gradient(90deg, #ecebe6 25%, #f6f3ec 50%, #ecebe6 75%);
     background-size: 200% 100%; animation: shimmer 1.5s infinite;
   }
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -169,47 +207,47 @@
   .toast {
     position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: var(--white); color: #0f172a;
-    padding: 12px 24px; border-radius: 8px; z-index: 300;
-    font-weight: 500; transition: transform 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background: #16120e; color: #ffffff;
+    padding: 12px 22px; border-radius: 12px; z-index: 300;
+    font-weight: 600; font-size: 14px; transition: transform 0.3s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body class="antialiased">
 
-<!-- NAVBAR -->
-<nav class="glass-card sticky top-0 z-50" style="border-radius: 0; border-left: 0; border-right: 0; border-top: 0;">
+<!-- NAVBAR — iOS frosted glass -->
+<nav class="ios-nav">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-4">
-      
-      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
-        <div class="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center">
-          <i class="fa-solid fa-car text-white"></i>
+
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0 no-underline">
+        <div class="w-9 h-9 bg-white rounded-[10px] flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-car text-orange-500"></i>
         </div>
-        <span class="text-xl font-extrabold tracking-tight text-white">Car Mart</span>
+        <span class="text-lg font-extrabold tracking-tight text-white">Car Mart</span>
       </a>
 
-      <div class="hidden md:flex flex-1 max-w-xl items-center border border-white/15 rounded-lg overflow-hidden hover:border-orange-400 transition-colors bg-white/5">
-        <input type="text" id="navSearch" placeholder="Search cars, vans, bikes..." class="flex-1 px-4 py-2 outline-none text-sm text-white bg-transparent placeholder-slate-400">
-        <div class="select-wrapper border-l border-white/15">
-          <select id="navLocation" class="px-3 py-2 text-sm text-white outline-none appearance-none pr-8 cursor-pointer h-full"></select>
+      <div class="hidden md:flex flex-1 max-w-xl items-center bg-white rounded-full border border-[rgba(26,21,17,0.10)] shadow-[0_1px_3px_rgba(26,21,17,0.06)] overflow-hidden pl-4">
+        <input type="text" id="navSearch" placeholder="Search cars, vans, bikes..." class="flex-1 min-w-0 px-1 py-2 outline-none text-sm text-[#1a1511] bg-transparent placeholder-stone-400">
+        <div class="select-wrapper border-l border-[rgba(26,21,17,0.10)] h-9 flex items-center">
+          <select id="navLocation" class="px-3 py-2 text-sm outline-none appearance-none pr-8 cursor-pointer h-full bg-transparent"></select>
         </div>
-        <button onclick="performSearch()" class="bg-orange-500 text-white px-4 py-2 hover:bg-orange-600 transition-colors">
-          <i class="fa-solid fa-magnifying-glass"></i>
+        <button onclick="performSearch()" class="m-1 w-9 h-9 rounded-full bg-orange-500 text-white hover:bg-orange-600 transition-colors flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
         </button>
       </div>
 
       <div class="hidden md:flex items-center gap-3">
         <div id="authSection"></div>
-        
-        <a href="cart.html" class="btn-primary relative no-underline" title="My Cart" style="padding: 8px 14px; font-size: 0.85rem;">
+
+        <a href="cart.html" class="relative no-underline inline-flex items-center gap-2 bg-white border border-[rgba(26,21,17,0.12)] text-[#1a1511] px-4 py-2 rounded-full text-sm font-semibold hover:border-[#16120e] transition-colors" title="My Cart">
           <i class="fa-solid fa-cart-shopping"></i> Cart
-          <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-orange-600 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+          <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
         </a>
-        
-        <a href="add.html" class="btn-primary text-sm no-underline">
+
+        <a href="add.html" class="btn-dark no-underline">
           <i class="fa-solid fa-plus"></i> Post Ad
         </a>
       </div>
@@ -221,12 +259,12 @@
   </div>
 </nav>
 
-<!-- Mobile Side Panel -->
+<!-- Mobile Side Panel — solid one color -->
 <div class="panel-overlay" id="panelOverlay" onclick="closeBurger()"></div>
 <div class="side-panel" id="sidePanel">
   <div class="flex justify-between items-center mb-8">
     <h3 class="text-lg font-bold text-white">Menu</h3>
-    <button onclick="closeBurger()" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:bg-slate-700 rounded-full">
+    <button onclick="closeBurger()" class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-white hover:bg-white/10 rounded-full transition-colors">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
@@ -235,49 +273,47 @@
     <button onclick="performSearch()" class="w-full btn-primary justify-center">Search</button>
   </div>
   <div class="flex flex-col gap-1">
-    <a href="index.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium">
+    <a href="index.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-home w-5"></i> Home
     </a>
-    <a href="cart.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium">
+    <a href="cart.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-cart-shopping w-5"></i> My Cart
     </a>
-    <a href="myaccount.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium">
+    <a href="myaccount.html" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-user w-5"></i> My Account
     </a>
-    <a href="#listings" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium">
+    <a href="#listings" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-car w-5"></i> Browse Vehicles
     </a>
-    <a href="#video-feature" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium">
+    <a href="#video-feature" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium transition-colors">
       <i class="fa-solid fa-video w-5"></i> Video Ads
     </a>
-    <button onclick="openSignIn(); closeBurger()" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-orange-500 font-medium text-left">
+    <button onclick="openSignIn(); closeBurger()" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-stone-300 hover:text-orange-400 font-medium text-left transition-colors w-full">
       <i class="fa-solid fa-right-to-bracket w-5"></i> Sign In
     </button>
-    <a href="add.html" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-lg bg-orange-500 text-white font-medium">
+    <a href="add.html" onclick="closeBurger()" class="flex items-center gap-3 p-3 rounded-xl bg-orange-500 text-white font-semibold mt-2">
       <i class="fa-solid fa-plus w-5"></i> Post Ad
     </a>
   </div>
 </div>
 
 <!-- HERO SECTION -->
-<section class="border-b border-slate-700 relative overflow-hidden">
-  <div class="absolute top-10 left-10 w-32 h-32 bg-orange-500 rounded-full opacity-10 blur-2xl"></div>
-  <div class="absolute bottom-10 right-10 w-48 h-48 bg-orange-600 rounded-full opacity-10 blur-3xl"></div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
-    <div class="max-w-3xl mx-auto text-center mb-10">
-      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+<section class="border-b border-[rgba(26,21,17,0.08)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+    <div class="max-w-3xl mx-auto text-center mb-10 reveal">
+      <p class="eyebrow mb-3">Sri Lanka's Vehicle Marketplace</p>
+      <h1 class="text-4xl md:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-[#1a1511] mb-4 text-balance">
         Find Your Perfect Vehicle in Sri Lanka
       </h1>
-      <p class="text-slate-300 text-lg">
-        Browse thousands of cars, SUVs, and motorbikes. Now featuring <span class="text-orange-500 font-semibold">20-second video ads</span> for a better view.
+      <p class="text-[#6f665c] text-lg">
+        Browse thousands of cars, SUVs, and motorbikes. Now featuring <span class="text-orange-600 font-semibold">20-second video ads</span> for a better view.
       </p>
     </div>
 
-    <div class="max-w-5xl mx-auto glass-card p-4 rounded-xl">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-[rgba(26,21,17,0.10)] shadow-[0_20px_44px_-28px_rgba(26,21,17,0.28)] p-3 md:p-4 reveal">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
         <div class="md:col-span-6 relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 z-10"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 z-10"></i>
           <input type="text" id="heroSearch" placeholder="Eg: Toyota Aqua, Honda Vezel..." class="input-glass pl-10" onkeydown="if(event.key==='Enter') performSearch()">
         </div>
         <div class="md:col-span-2 select-wrapper">
@@ -305,74 +341,78 @@
         </button>
       </div>
     </div>
+    <p class="text-center text-xs text-stone-400 mt-5 font-medium">Free to list &nbsp;·&nbsp; 20-second video ads &nbsp;·&nbsp; All 25 districts</p>
   </div>
 </section>
 
 <!-- CATEGORIES -->
-<section class="py-12 bg-slate-800/50">
+<section class="py-14">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-2xl font-bold mb-6 text-white">Browse by Vehicle Type</h2>
-    <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-      
-      <div onclick="filterByCategory('Cars')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-car text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Cars</span>
+    <div class="mb-7 reveal">
+      <p class="eyebrow mb-2">Browse</p>
+      <h2 class="text-2xl md:text-[1.7rem] font-extrabold tracking-tight text-[#1a1511]">Browse by Vehicle Type</h2>
+    </div>
+    <div id="categoryGrid" class="grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4 reveal">
+
+      <div onclick="filterByCategory('Cars')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-car text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Cars</span>
       </div>
-      <div onclick="filterByCategory('SUVs & Jeeps')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-truck-pickup text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">SUVs & Jeeps</span>
+      <div onclick="filterByCategory('SUVs & Jeeps')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-truck-pickup text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">SUVs & Jeeps</span>
       </div>
-      <div onclick="filterByCategory('Vans')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-shuttle-van text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Vans</span>
+      <div onclick="filterByCategory('Vans')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-shuttle-van text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Vans</span>
       </div>
-      <div onclick="filterByCategory('Motorbikes')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-motorcycle text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Motorbikes</span>
+      <div onclick="filterByCategory('Motorbikes')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-motorcycle text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Motorbikes</span>
       </div>
-      <div onclick="filterByCategory('Three Wheelers')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-taxi text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Three Wheelers</span>
+      <div onclick="filterByCategory('Three Wheelers')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-taxi text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Three Wheelers</span>
       </div>
-      <div onclick="filterByCategory('Lorries & Trucks')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-truck text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Lorries</span>
+      <div onclick="filterByCategory('Lorries & Trucks')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-truck text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Lorries</span>
       </div>
-      <div onclick="filterByCategory('Buses')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-bus text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Buses</span>
+      <div onclick="filterByCategory('Buses')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-bus text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Buses</span>
       </div>
-      <div onclick="filterByCategory('Tractors')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-tractor text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Tractors</span>
+      <div onclick="filterByCategory('Tractors')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-tractor text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Tractors</span>
       </div>
-      <div onclick="filterByCategory('Heavy Machinery')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-gears text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Heavy Machinery</span>
+      <div onclick="filterByCategory('Heavy Machinery')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-gears text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Heavy Machinery</span>
       </div>
-      <div onclick="filterByCategory('Spare Parts')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-screwdriver-wrench text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Spare Parts</span>
+      <div onclick="filterByCategory('Spare Parts')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-screwdriver-wrench text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Spare Parts</span>
       </div>
-      <div onclick="filterByCategory('Boats & Watercraft')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-anchor text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Boats</span>
+      <div onclick="filterByCategory('Boats & Watercraft')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-anchor text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Boats</span>
       </div>
-      <div onclick="filterByCategory('Electric Vehicles')" class="glass-card p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:bg-slate-700/50 transition-all group">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
-          <i class="fa-solid fa-bolt text-orange-400 text-xl"></i>
-        </div><span class="text-sm font-medium text-slate-200">Electric Vehicles</span>
+      <div onclick="filterByCategory('Electric Vehicles')" class="bg-[#16120e] border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-2.5 cursor-pointer hover:border-orange-500/70 hover:shadow-[0_12px_28px_-16px_rgba(22,18,14,0.55)] transition-all group">
+        <div class="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+          <i class="fa-solid fa-bolt text-[#f6f3ec] text-lg group-hover:text-white transition-colors"></i>
+        </div><span class="text-[13px] font-semibold text-[#f6f3ec]">Electric Vehicles</span>
       </div>
 
     </div>
@@ -380,60 +420,61 @@
 </section>
 
 <!-- RECENT LISTINGS -->
-<section id="listings" class="py-12 bg-slate-800/30">
+<section id="listings" class="py-14 border-t border-[rgba(26,21,17,0.08)]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center mb-8">
+    <div class="flex justify-between items-end mb-8 reveal">
       <div>
-        <h2 id="listingTitle" class="text-2xl font-bold text-white">Recent Vehicle Ads</h2>
+        <p class="eyebrow mb-2">Marketplace</p>
+        <h2 id="listingTitle" class="text-2xl md:text-[1.7rem] font-extrabold tracking-tight text-[#1a1511]">Recent Vehicle Ads</h2>
       </div>
-      <button onclick="loadVehicles()" class="text-orange-500 font-semibold text-sm hover:underline">Reset Search</button>
+      <button onclick="loadVehicles()" class="text-orange-600 font-bold text-sm hover:underline">Reset Search</button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="vehicleGrid"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal" id="vehicleGrid"></div>
   </div>
 </section>
 
 <!-- 20-SEC VIDEO FEATURE HIGHLIGHT -->
-<section id="video-feature" class="py-16 bg-slate-900 text-white">
+<section id="video-feature" class="py-16 md:py-20 bg-[#16120e] text-[#f6f3ec]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="inline-block bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">NEW FEATURE</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
-          See Before You Buy with <span class="text-orange-400">20-Second Video Ads</span>
+      <div class="reveal">
+        <p class="eyebrow mb-3" style="color:#f97316;">New Feature</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
+          See Before You Buy with <span class="text-orange-500 whitespace-nowrap">20-Second Video Ads</span>
         </h2>
-        <p class="text-slate-400 mb-6 text-lg">
-          Stop guessing from photos. Sellers can now upload a 20-second video clip showing the engine start, exterior condition, and interior details. 
+        <p class="text-stone-400 mb-6 text-lg">
+          Stop guessing from photos. Sellers can now upload a 20-second video clip showing the engine start, exterior condition, and interior details.
         </p>
         <ul class="space-y-3 mb-8">
           <li class="flex items-center gap-3">
             <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
               <i class="fa-solid fa-check text-xs"></i>
-            </div><span>Real-time engine sound and performance check</span>
+            </div><span class="text-stone-200">Real-time engine sound and performance check</span>
           </li>
           <li class="flex items-center gap-3">
             <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
               <i class="fa-solid fa-check text-xs"></i>
-            </div><span>360-degree view of the vehicle's condition</span>
+            </div><span class="text-stone-200">360-degree view of the vehicle's condition</span>
           </li>
           <li class="flex items-center gap-3">
             <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
               <i class="fa-solid fa-check text-xs"></i>
-            </div><span>Build trust between buyers and sellers</span>
+            </div><span class="text-stone-200">Build trust between buyers and sellers</span>
           </li>
         </ul>
         <a href="add.html" class="btn-primary no-underline">
           <i class="fa-solid fa-video"></i> Post a Video Ad
         </a>
       </div>
-      <div class="relative">
-        <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-slate-700 relative group cursor-pointer">
+      <div class="relative reveal">
+        <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 relative group cursor-pointer">
           <video class="w-full h-full object-cover" autoplay muted loop playsinline>
             <source src="media/videos/car.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
-        <div class="absolute -bottom-4 -left-4 bg-orange-500 text-white px-4 py-2 rounded-lg shadow-lg font-bold text-sm hidden md:block">
+        <div class="absolute -bottom-4 -left-4 bg-orange-500 text-white px-4 py-2 rounded-xl shadow-lg font-bold text-sm hidden md:block">
           Post your car as a video
         </div>
       </div>
@@ -442,56 +483,60 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-slate-900 border-t border-slate-700 py-10">
+<footer class="bg-[#16120e] text-white pt-12 pb-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between items-center">
-      <div class="flex items-center gap-2 mb-4 md:mb-0">
-        <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-orange-500 rounded-[9px] flex items-center justify-center">
           <i class="fa-solid fa-car text-white text-sm"></i>
         </div>
-        <span class="text-lg font-extrabold text-white">Car Mart</span>
+        <span class="text-lg font-extrabold tracking-tight">Car Mart</span>
       </div>
-      <div class="flex gap-6 text-sm text-slate-400 mb-4 md:mb-0">
-        <a href="#" class="hover:text-orange-500">About Us</a>
-        <a href="#" class="hover:text-orange-500">Help & Support</a>
-        <a href="#" class="hover:text-orange-500">Terms</a>
-        <a href="#" class="hover:text-orange-500">Privacy</a>
+      <div class="flex gap-6 text-sm text-stone-400">
+        <a href="#" class="hover:text-orange-500 transition-colors">About Us</a>
+        <a href="#" class="hover:text-orange-500 transition-colors">Help & Support</a>
+        <a href="#" class="hover:text-orange-500 transition-colors">Terms</a>
+        <a href="#" class="hover:text-orange-500 transition-colors">Privacy</a>
       </div>
       <div class="flex gap-3">
-        <a href="#" class="w-8 h-8 border border-slate-700 rounded-full flex items-center justify-center text-slate-400 hover:border-orange-500 hover:text-orange-500"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" class="w-8 h-8 border border-slate-700 rounded-full flex items-center justify-center text-slate-400 hover:border-orange-500 hover:text-orange-500"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" class="w-8 h-8 border border-slate-700 rounded-full flex items-center justify-center text-slate-400 hover:border-orange-500 hover:text-orange-500"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-9 h-9 border border-white/15 rounded-full flex items-center justify-center text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 border border-white/15 rounded-full flex items-center justify-center text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-9 h-9 border border-white/15 rounded-full flex items-center justify-center text-stone-400 hover:border-orange-500 hover:text-orange-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
       </div>
     </div>
+    <p class="text-center text-xs text-stone-600 pt-6">© 2026 Car Mart — Buy & sell vehicles across Sri Lanka.</p>
   </div>
 </footer>
 
 <!-- SIGN IN MODAL -->
 <div class="modal-overlay" id="signInModal" onclick="if(event.target.id==='signInModal') closeSignIn()">
-  <div class="modal glass-card">
-    <div class="flex justify-between items-center mb-6">
-      <h3 class="text-2xl font-bold text-white">Sign In to Car Mart</h3>
-      <button onclick="closeSignIn()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+  <div class="modal">
+    <div class="flex justify-between items-start mb-6">
+      <div>
+        <p class="eyebrow mb-1">Welcome back</p>
+        <h3 class="text-2xl font-extrabold tracking-tight text-[#1a1511]">Sign In to Car Mart</h3>
+      </div>
+      <button onclick="closeSignIn()" class="text-stone-400 hover:text-[#1a1511] transition-colors"><i class="fa-solid fa-xmark text-xl"></i></button>
     </div>
     <form id="signInForm" class="space-y-4">
       <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+        <label class="block text-[13px] font-semibold text-[#6f665c] mb-1.5">Full Name</label>
         <input type="text" id="loginName" placeholder="Eg: John Doe (Required for new users)" class="input-glass">
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
+        <label class="block text-[13px] font-semibold text-[#6f665c] mb-1.5">Email Address</label>
         <input type="email" id="loginEmail" required placeholder="you@example.com" class="input-glass">
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1">Password</label>
+        <label class="block text-[13px] font-semibold text-[#6f665c] mb-1.5">Password</label>
         <input type="password" id="loginPassword" required placeholder="••••••••" class="input-glass">
       </div>
       <div class="flex items-center justify-between text-sm">
-        <label class="flex items-center gap-2 text-slate-300"><input type="checkbox" class="rounded bg-slate-800 border-slate-600 text-orange-500 focus:ring-orange-500"> Remember me</label>
-        <a href="#" class="text-orange-500 hover:underline">Forgot password?</a>
+        <label class="flex items-center gap-2 text-[#6f665c]"><input type="checkbox" class="rounded border-stone-300 text-orange-500 focus:ring-orange-500"> Remember me</label>
+        <a href="#" class="text-orange-600 font-semibold hover:underline">Forgot password?</a>
       </div>
       <button type="submit" class="w-full btn-primary justify-center mt-2">Sign In / Register</button>
-      <p class="text-center text-sm text-slate-400 mt-4">
+      <p class="text-center text-sm text-[#6f665c] mt-4">
         New here? Just enter your name, email, and password, we will create an account for you!
       </p>
     </form>
@@ -625,7 +670,7 @@
     const cartCount = document.getElementById('cartCount');
     
     if (user) {
-      authSection.innerHTML = `<a href="myaccount.html" class="text-sm font-semibold text-slate-200 hover:text-orange-500 transition-colors">My Account</a>`;
+      authSection.innerHTML = `<a href="myaccount.html" class="text-sm font-semibold text-white hover:text-white/80 transition-colors">My Account</a>`;
       
       db.ref(`Mycart/${user.uid}`).on('value', (snapshot) => {
         const count = snapshot.numChildren();
@@ -638,7 +683,7 @@
       });
 
     } else {
-      authSection.innerHTML = `<button onclick="openSignIn()" class="text-sm font-semibold text-slate-200 hover:text-orange-500 transition-colors">Login</button>`;
+      authSection.innerHTML = `<button onclick="openSignIn()" class="text-sm font-semibold text-white hover:text-white/80 transition-colors">Login</button>`;
       cartCount.classList.add('hidden');
     }
   });
@@ -648,7 +693,7 @@
   function renderListings(vehicles) {
     const grid = document.getElementById('vehicleGrid');
     if (vehicles.length === 0) {
-      grid.innerHTML = '<div class="col-span-full text-center py-10 text-slate-500">No vehicles found.</div>';
+      grid.innerHTML = '<div class="col-span-full text-center py-10 text-stone-500">No vehicles found.</div>';
       return;
     }
     grid.innerHTML = vehicles.map(v => {
@@ -673,14 +718,14 @@
               </div>
             </div>
           ` : ''}
-          <div class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-slate-700 hover:bg-white hover:text-red-500 transition-colors">
+          <div class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-stone-700 hover:bg-white hover:text-red-500 transition-colors">
             <i class="fa-regular fa-heart text-sm"></i>
           </div>
         </div>
         <div class="p-4">
-          <h3 class="font-bold text-slate-900 truncate">${v.title || 'Untitled Vehicle'}</h3>
-          <p class="text-orange-500 font-extrabold text-lg mt-1">${priceDisplay}</p>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">
+          <h3 class="font-bold text-[#1a1511] truncate">${v.title || 'Untitled Vehicle'}</h3>
+          <p class="text-orange-600 font-extrabold text-lg mt-1">${priceDisplay}</p>
+          <div class="flex items-center justify-between text-xs text-stone-500 mt-3 pt-3 border-t border-[rgba(26,21,17,0.08)]">
             <span><i class="fa-solid fa-location-dot mr-1"></i>${v.location || 'Sri Lanka'}</span>
             <span>${v.time || 'Recently'}</span>
           </div>
@@ -824,9 +869,33 @@
     return new Date(ts).toLocaleDateString();
   }
 
+  // ===== SCROLL REVEAL ANIMATION (works scrolling up & down) =====
+  const revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.remove('in-view');
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' })
+    : null;
+
+  function initReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (revealObserver) {
+        revealObserver.observe(el);
+      } else {
+        el.classList.add('in-view');
+      }
+    });
+  }
+
   window.onload = function() {
     populateLocations();
     loadVehicles();
+    initReveal();
   };
 </script>
 
