@@ -15,39 +15,72 @@
 
 <style>
   :root {
+    --ink: #1a1511;
+    --ink-soft: #6f665c;
+    --cream: #e8ddcc;
+    --line: rgba(26, 21, 17, 0.10);
     --primary: #f97316;
     --primary-dark: #ea580c;
+    --dark-brown: #16120e;
   }
   * { box-sizing: border-box; }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a; 
+    background-color: var(--cream);
+    color: var(--ink);
     margin: 0;
     min-height: 100vh;
   }
 
-  .glass-card {
-    background: rgba(15, 23, 42, 0.75); 
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.15);
+  /* iOS-style frosted glass header (same as homepage) */
+  .ios-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(249, 115, 22, 0.82);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(194, 65, 12, 0.35);
+  }
+
+  /* Header pill buttons — identical to homepage */
+  .nav-btn {
+    background-color: var(--dark-brown);
     color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background-color: #000000; transform: translateY(-1px); }
+
+  /* Form section cards — solid white, no transparency */
+  .glass-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(26, 21, 17, 0.04);
+    color: var(--ink);
   }
 
   .btn-primary {
     background-color: var(--primary);
     color: #ffffff;
     padding: 14px 24px;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: 12px;
+    font-weight: 700;
     transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     cursor: pointer;
     border: none;
     width: 100%;
@@ -55,30 +88,29 @@
     text-decoration: none;
   }
   .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
-  .btn-primary:disabled { background-color: #475569; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-primary:disabled { background-color: #b9ab97; cursor: not-allowed; transform: none; box-shadow: none; }
 
   .input {
-    width: 100%; padding: 12px 16px; 
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px; font-size: 15px; font-family: inherit;
-    transition: all 0.2s; 
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    width: 100%; padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px; font-size: 15px; font-family: inherit;
+    transition: all 0.2s;
+    background: #ffffff;
+    color: var(--ink);
     -webkit-appearance: none; appearance: none;
   }
-  .input::placeholder { color: #94a3b8; }
-  .input:focus { 
-    outline: none; 
-    border-color: var(--primary); 
-    background: rgba(255, 255, 255, 0.12); 
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2); 
+  .input::placeholder { color: #a39a8e; }
+  .input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
   }
-  select.input option { background: #1e293b; color: #ffffff; }
+  select.input option { background: #ffffff; color: var(--ink); }
 
   .media-upload-box {
     aspect-ratio: 1/1;
-    border: 2px dashed rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
+    border: 2px dashed rgba(26, 21, 17, 0.18);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -86,11 +118,11 @@
     transition: all 0.2s;
     position: relative;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.05);
+    background: #f1e9db;
   }
   .media-upload-box:hover {
     border-color: var(--primary);
-    background: rgba(255, 255, 255, 0.08);
+    background: #f7f1e6;
   }
   .upload-placeholder {
     display: flex;
@@ -107,11 +139,22 @@
     inset: 0;
   }
 
+  /* Scroll reveal animation (same as homepage, replays scrolling up & down) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
   .loading-overlay {
-    position: fixed; inset: 0; background: rgba(248, 250, 252, 0.8);
+    position: fixed; inset: 0; background: rgba(232, 221, 204, 0.85);
     backdrop-filter: blur(8px); z-index: 1000;
     display: none; align-items: center; justify-content: center; flex-direction: column;
-    color: #0f172a;
+    color: var(--ink);
   }
   .loading-overlay.active { display: flex; }
   .spinner {
@@ -127,10 +170,10 @@
   .toast {
     position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(100px);
-    background: var(--primary); color: #ffffff;
-    padding: 12px 24px; border-radius: 8px; z-index: 1100;
-    font-weight: 500; transition: transform 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    background: var(--dark-brown); color: #ffffff;
+    padding: 12px 24px; border-radius: 12px; z-index: 1100;
+    font-weight: 600; transition: transform 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
     max-width: 90%;
     text-align: center;
   }
@@ -140,17 +183,17 @@
 </head>
 <body class="antialiased">
 
-<!-- NAVBAR -->
-<nav class="glass-card sticky top-0 z-50" style="border-radius: 0; border-left: 0; border-right: 0; border-top: 0;">
+<!-- NAVBAR — iOS frosted glass -->
+<nav class="ios-nav">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-4">
-      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
-        <div class="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center">
-          <i class="fa-solid fa-car text-white"></i>
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0 no-underline">
+        <div class="w-9 h-9 bg-white rounded-[10px] flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-car text-orange-500"></i>
         </div>
-        <span class="text-xl font-extrabold tracking-tight text-white">Car Mart</span>
+        <span class="text-lg font-extrabold tracking-tight text-white">Car Mart</span>
       </a>
-      <a href="index.html" class="text-sm font-semibold text-slate-200 hover:text-orange-500 transition-colors flex items-center gap-2">
+      <a href="index.html" class="nav-btn no-underline">
         <i class="fa-solid fa-arrow-left"></i> Back to Home
       </a>
     </div>
@@ -159,39 +202,39 @@
 
 <!-- MAIN CONTENT -->
 <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-  
+
   <!-- Access Denied Message (Shown if not logged in) -->
   <div id="notLoggedInMsg" class="glass-card p-8 text-center" style="display: none;">
     <i class="fa-solid fa-lock text-4xl text-orange-500 mb-4"></i>
-    <h2 class="text-2xl font-bold text-white mb-3">Access Denied</h2>
-    <p class="text-slate-300 mb-6">You must be logged in to post an advertisement. Please go back to the homepage and sign in.</p>
+    <h2 class="text-2xl font-bold text-[#1a1511] mb-3">Access Denied</h2>
+    <p class="text-[#6f665c] mb-6">You must be logged in to post an advertisement. Please go back to the homepage and sign in.</p>
     <a href="index.html" class="btn-primary" style="width: auto; margin: 0 auto;">
       <i class="fa-solid fa-house"></i> Go to Homepage
     </a>
   </div>
 
   <!-- Loading State for Auth Check -->
-  <div id="checkingAuthState" class="text-center py-20 text-slate-700">
+  <div id="checkingAuthState" class="text-center py-20 text-[#6f665c]">
     <i class="fa-solid fa-spinner fa-spin text-3xl text-orange-500 mb-3"></i>
     <p>Checking login status...</p>
   </div>
 
   <!-- Ad Form (Hidden until auth is confirmed) -->
   <div id="formContainer" style="display: none;">
-    <div class="mb-8">
-      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Post Your Vehicle Ad</h1>
-      <p class="text-slate-700">Fill in the details below. Fields marked with * are required.</p>
+    <div class="mb-8 reveal">
+      <h1 class="text-3xl font-extrabold tracking-tight text-[#1a1511] mb-2">Post Your Vehicle Ad</h1>
+      <p class="text-[#6f665c]">Fill in the details below. Fields marked with * are required.</p>
     </div>
 
     <form id="adForm" class="space-y-8">
-      
+
       <!-- Section 1: Basic Details -->
-      <div class="glass-card p-6 rounded-xl space-y-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-info-circle text-orange-500"></i> Basic Details</h2>
-        
+      <div class="glass-card p-6 space-y-4 reveal">
+        <h2 class="text-xl font-bold text-[#1a1511] flex items-center gap-2"><i class="fa-solid fa-info-circle text-orange-500"></i> Basic Details</h2>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Vehicle Type *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Vehicle Type *</label>
             <select id="vehicleType" required class="input">
               <option value="">Select Type</option>
               <option>Cars</option>
@@ -209,11 +252,11 @@
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Brand / Model *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Brand / Model *</label>
             <input type="text" id="brand" required placeholder="Eg: Toyota Aqua 2014" class="input">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">District *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">District *</label>
             <select id="district" required class="input">
               <option value="">Select District</option>
               <option>Colombo</option><option>Gampaha</option><option>Kalutara</option><option>Kandy</option>
@@ -227,36 +270,36 @@
           </div>
           <div>
             <!-- FIX: Removed required attribute to allow blank submission -->
-            <label class="block text-sm font-medium text-slate-300 mb-1">Price (Rs)</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Price (Rs)</label>
             <input type="number" id="price" placeholder="Leave blank if Negotiable" class="input">
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-300 mb-1">Description *</label>
+          <label class="block text-sm font-medium text-[#6f665c] mb-1">Description *</label>
           <textarea id="description" rows="4" required placeholder="Mention condition, mileage history, features..." class="input"></textarea>
         </div>
       </div>
 
       <!-- Section 2: Specifications -->
-      <div class="glass-card p-6 rounded-xl space-y-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gauge-high text-orange-500"></i> Specifications</h2>
-        
+      <div class="glass-card p-6 space-y-4 reveal">
+        <h2 class="text-xl font-bold text-[#1a1511] flex items-center gap-2"><i class="fa-solid fa-gauge-high text-orange-500"></i> Specifications</h2>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Engine Capacity (cc)</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Engine Capacity (cc)</label>
             <input type="number" id="cc" placeholder="Eg: 1500" class="input">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Year of Manufacture *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Year of Manufacture *</label>
             <input type="number" id="year" required placeholder="Eg: 2014" class="input">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Mileage (km)</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Mileage (km)</label>
             <input type="number" id="mileage" placeholder="Eg: 100000" class="input">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Fuel Type *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Fuel Type *</label>
             <select id="fuelType" required class="input">
               <option value="">Select Fuel</option>
               <option>Petrol</option>
@@ -266,7 +309,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Condition *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Condition *</label>
             <select id="condition" required class="input">
               <option value="">Select Condition</option>
               <option>Brand New</option>
@@ -278,74 +321,74 @@
       </div>
 
       <!-- Section 3: Contact Details -->
-      <div class="glass-card p-6 rounded-xl space-y-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-address-book text-orange-500"></i> Contact Details</h2>
-        
+      <div class="glass-card p-6 space-y-4 reveal">
+        <h2 class="text-xl font-bold text-[#1a1511] flex items-center gap-2"><i class="fa-solid fa-address-book text-orange-500"></i> Contact Details</h2>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">Mobile Number *</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">Mobile Number *</label>
             <input type="tel" id="mobileNumber" required placeholder="Eg: 0771234567" class="input">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1">WhatsApp Number</label>
+            <label class="block text-sm font-medium text-[#6f665c] mb-1">WhatsApp Number</label>
             <input type="tel" id="whatsappNumber" placeholder="Leave empty if same as mobile" class="input">
           </div>
         </div>
       </div>
 
       <!-- Section 4: Media Upload -->
-      <div class="glass-card p-6 rounded-xl space-y-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-images text-orange-500"></i> Media Upload</h2>
-        <p class="text-sm text-slate-400">Upload up to 6 images and 1 video (max 20 seconds).</p>
-        
+      <div class="glass-card p-6 space-y-4 reveal">
+        <h2 class="text-xl font-bold text-[#1a1511] flex items-center gap-2"><i class="fa-solid fa-images text-orange-500"></i> Media Upload</h2>
+        <p class="text-sm text-[#8a8074]">Upload up to 6 images and 1 video (max 20 seconds).</p>
+
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           <div class="media-upload-box" onclick="document.getElementById('img1').click()">
             <input type="file" id="img1" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img1">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 1</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 1</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('img2').click()">
             <input type="file" id="img2" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img2">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 2</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 2</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('img3').click()">
             <input type="file" id="img3" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img3">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 3</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 3</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('img4').click()">
             <input type="file" id="img4" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img4">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 4</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 4</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('img5').click()">
             <input type="file" id="img5" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img5">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 5</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 5</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('img6').click()">
             <input type="file" id="img6" accept="image/*" class="hidden" onchange="previewMedia(this, 'img')">
             <div class="upload-placeholder" id="prev-img6">
-              <i class="fa-solid fa-image text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Image 6</span>
+              <i class="fa-solid fa-image text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Image 6</span>
             </div>
           </div>
           <div class="media-upload-box" onclick="document.getElementById('vid1').click()">
             <input type="file" id="vid1" accept="video/*" class="hidden" onchange="previewMedia(this, 'video')">
             <div class="upload-placeholder" id="prev-vid1">
-              <i class="fa-solid fa-film text-2xl text-slate-500"></i>
-              <span class="text-xs text-slate-400 mt-2">Video (Max 20s)</span>
+              <i class="fa-solid fa-film text-2xl text-stone-400"></i>
+              <span class="text-xs text-stone-500 mt-2">Video (Max 20s)</span>
             </div>
           </div>
         </div>
@@ -361,8 +404,8 @@
 <!-- Loading Overlay -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="spinner"></div>
-  <h3 class="text-xl font-bold text-slate-900" id="loadingText">Publishing Ad...</h3>
-  <p class="text-slate-700 text-sm">Please do not close or refresh this page.</p>
+  <h3 class="text-xl font-bold text-[#1a1511]" id="loadingText">Publishing Ad...</h3>
+  <p class="text-[#6f665c] text-sm">Please do not close or refresh this page.</p>
 </div>
 
 <!-- Toast -->
@@ -401,16 +444,17 @@
       formContainer.style.display = 'none';
       notLoggedInMsg.style.display = 'block';
     }
+    requestAnimationFrame(updateReveal); // cosmetic: play reveal on newly shown sections
   });
 
   // ===== MEDIA PREVIEW LOGIC =====
   function previewMedia(input, type) {
     const file = input.files[0];
     if (!file) return;
-    
+
     const previewId = 'prev-' + input.id;
     const previewBox = document.getElementById(previewId);
-    
+
     if (type === 'video') {
       const video = document.createElement('video');
       video.preload = 'metadata';
@@ -418,7 +462,7 @@
         if (video.duration > 20) {
           alert("Video is longer than 20 seconds. Please select a shorter video.");
           input.value = '';
-          previewBox.innerHTML = `<i class="fa-solid fa-film text-2xl text-slate-500"></i><span class="text-xs text-slate-400 mt-2">Video (Max 20s)</span>`;
+          previewBox.innerHTML = `<i class="fa-solid fa-film text-2xl text-stone-400"></i><span class="text-xs text-stone-500 mt-2">Video (Max 20s)</span>`;
           return;
         }
         URL.revokeObjectURL(video.src);
@@ -470,7 +514,7 @@
         vehicleType: vehicleType,
         brand: document.getElementById('brand').value,
         location: document.getElementById('district').value,
-        price: finalPrice, 
+        price: finalPrice,
         description: document.getElementById('description').value,
         cc: Number(document.getElementById('cc').value) || 0,
         year: Number(document.getElementById('year').value),
@@ -479,11 +523,11 @@
         condition: document.getElementById('condition').value,
         imageUrl: "",
         hasVideo: false,
-        sellerName: sellerName, 
+        sellerName: sellerName,
         mobileNumber: mobileNumber,
         whatsappNumber: whatsappNumber,
-        userId: uid, 
-        userEmail: user.email, 
+        userId: uid,
+        userEmail: user.email,
         home: "no", // ADDED: Boolean "no" so it doesn't show on home initially
         timestamphome: 0, // ADDED: timestamphome with 0 value
         timestamp: Date.now() + (15 * 24 * 60 * 60 * 1000), // ADDED: timestamp set to 15 days from now in milliseconds
@@ -491,10 +535,10 @@
       };
 
       console.log("Attempting to save data to Firebase...");
-      
-      const customId = Date.now(); 
+
+      const customId = Date.now();
       const adRefPath = db.ref('vehicles/' + vehicleType + '/' + customId);
-      
+
       await adRefPath.set(adData);
 
       console.log("Data saved successfully under:", 'vehicles/' + vehicleType + '/' + customId);
@@ -524,6 +568,59 @@
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 5000);
   }
+
+  // ===== SCROLL REVEAL ANIMATION (same as homepage, replays scrolling up & down) =====
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  let revealTicking = false;
+
+  function updateReveal() {
+    revealTicking = false;
+    const vh = window.innerHeight;
+    revealEls.forEach(el => {
+      if (el.offsetParent === null) return; // skip hidden elements (e.g. form not shown yet)
+      const rect = el.getBoundingClientRect();
+      const fromBottom = vh - rect.top;  // depth from the viewport bottom edge
+      const fromTop = rect.bottom;       // depth from the viewport top edge
+      if (fromTop <= 70 || fromBottom <= 70) {
+        // Out of view (with a small buffer) -> reset so it can play again on re-scroll
+        el.classList.remove('in-view');
+      } else if (fromTop >= 130 && fromBottom >= 130) {
+        // Clearly inside the viewport -> play the animation
+        el.classList.add('in-view');
+      }
+    });
+  }
+
+  function requestRevealUpdate() {
+    if (!revealTicking) {
+      revealTicking = true;
+      requestAnimationFrame(updateReveal);
+    }
+  }
+
+  function initReveal() {
+    if (!revealEls.length) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      revealEls.forEach(el => el.classList.add('in-view'));
+      return;
+    }
+    window.addEventListener('scroll', requestRevealUpdate, { passive: true });
+    window.addEventListener('resize', requestRevealUpdate, { passive: true });
+    updateReveal();
+    // Safety net: anything sitting inside the viewport right now must be shown
+    requestAnimationFrame(() => {
+      revealEls.forEach(el => {
+        if (el.offsetParent === null) return;
+        const r = el.getBoundingClientRect();
+        if (!el.classList.contains('in-view') && r.bottom > 70 && r.top < window.innerHeight) {
+          el.classList.add('in-view');
+        }
+      });
+    });
+  }
+
+  initReveal();
 </script>
 
 </body>
