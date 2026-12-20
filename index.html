@@ -23,7 +23,7 @@
     --primary-dark: #ea580c;
     --white: #ffffff;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: var(--cream);
@@ -102,7 +102,9 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
     transition: all 0.2s ease;
   }
-  .nav-btn:hover { background-color: #000000; transform: translateY(-1px); }
+  .nav-btn:visited { color: #ffffff; }
+  .nav-btn:hover { background-color: #000000; color: #ffffff; transform: translateY(-1px); }
+  .nav-btn:active { background-color: #000000; color: #ffffff; transform: translateY(0); }
 
   /* Scroll reveal animation (triggers scrolling up & down) */
   .reveal {
@@ -489,7 +491,7 @@
       <div class="relative reveal">
         <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-white/10 relative group cursor-pointer">
           <video class="w-full h-full object-cover" autoplay muted loop playsinline>
-            <source src="media/videos/car.mp4" type="video/mp4">
+            <source src="video01.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
@@ -590,7 +592,7 @@
     const sanitizedTitle = title.toLowerCase().replace(/\s/g, "");
     
     if (sanitizedTitle.includes("landcruiser") || sanitizedTitle.includes("landcruser")) {
-      return "images/landcruser1.webp";
+      return "images/landcruiser1.webp";
     } else if (sanitizedTitle.includes("hornet")) {
       return "images/hornet1.webp";
     } else if (sanitizedTitle.includes("yaris")) {
